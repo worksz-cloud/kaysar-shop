@@ -14,7 +14,6 @@ import WhatsAppModal from "../components/WhatsAppModal";
 function LandingPage() {
   const [lang, setLang] = useState("fr");
   const [theme, setTheme] = useState("light");
-  const [cartCount, setCartCount] = useState(2);
   const [modalState, setModalState] = useState({
     isOpen: false,
     product: null,
@@ -37,9 +36,6 @@ function LandingPage() {
   };
 
   const handleOpenWhatsApp = (product) => {
-    if (product) {
-      setCartCount((prev) => prev + 1);
-    }
     setModalState({ isOpen: true, product });
   };
 
@@ -61,7 +57,6 @@ function LandingPage() {
         onChangeLang={setLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
-        cartCount={cartCount}
       />
       <main className="flex-1">
         <HeroSection copy={copy.hero} onOrderHero={handleOpenWhatsApp} />

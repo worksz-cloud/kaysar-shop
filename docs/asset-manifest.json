@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/kaysar-shop/static/css/main.e92cea24.css",
-    "main.js": "/kaysar-shop/static/js/main.e357da3a.js",
+    "main.css": "/kaysar-shop/static/css/main.ddac4c1a.css",
+    "main.js": "/kaysar-shop/static/js/main.1c4a24c6.js",
     "static/js/453.9bd49030.chunk.js": "/kaysar-shop/static/js/453.9bd49030.chunk.js",
     "index.html": "/kaysar-shop/index.html",
-    "main.e92cea24.css.map": "/kaysar-shop/static/css/main.e92cea24.css.map",
-    "main.e357da3a.js.map": "/kaysar-shop/static/js/main.e357da3a.js.map",
+    "main.ddac4c1a.css.map": "/kaysar-shop/static/css/main.ddac4c1a.css.map",
+    "main.1c4a24c6.js.map": "/kaysar-shop/static/js/main.1c4a24c6.js.map",
     "453.9bd49030.chunk.js.map": "/kaysar-shop/static/js/453.9bd49030.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.e92cea24.css",
-    "static/js/main.e357da3a.js"
+    "static/css/main.ddac4c1a.css",
+    "static/js/main.1c4a24c6.js"
   ]
 }

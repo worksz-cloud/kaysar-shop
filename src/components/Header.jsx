@@ -2,17 +2,9 @@ import React, { useState } from "react";
 import Badge from "./ui/Badge";
 
 /**
- * En-tête sticky avec navigation, sélecteur de langue FR/AR, panier et tiroir mobile.
+ * En-tête sticky avec navigation, sélecteur Dark/Light, langue FR/AR et menu mobile.
  */
-function Header({
-  brand,
-  nav,
-  lang,
-  onChangeLang,
-  theme,
-  onToggleTheme,
-  cartCount = 0,
-}) {
+function Header({ brand, nav, lang, onChangeLang, theme, onToggleTheme }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -33,11 +25,14 @@ function Header({
 
   return (
     <header className="border-b border-outline-variant bg-surface sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-md md:gap-gutter-lg">
-        <a href="#drop" className="flex items-center gap-gutter-sm shrink-0">
+      <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a
+          href="#drop"
+          className="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 shrink-0"
+        >
           <Badge variant="primary">{brand.monogram}</Badge>
           <span
-            className="font-headline text-title-lg md:text-headline-md text-on-surface tracking-tight"
+            className="font-headline text-title-md sm:text-title-lg md:text-headline-md text-on-surface tracking-tight whitespace-nowrap"
             data-design-text-token="headline-md"
           >
             {brand.name}
@@ -54,8 +49,8 @@ function Header({
               href={link.href}
               className={
                 link.isHighlight
-                  ? "font-label text-label-lg text-secondary"
-                  : "font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
+                  ? "font-label text-label-lg text-secondary whitespace-nowrap"
+                  : "font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
               }
               data-design-text-token="label-lg"
             >
@@ -64,16 +59,16 @@ function Header({
           ))}
         </nav>
 
-        <div className="flex items-center gap-gutter-sm">
-          {/* Sélecteur Dark / White mode */}
+        <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          {/* Sélecteur Dark / Light mode */}
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? nav.lightMode : nav.darkMode}
             aria-pressed={theme === "dark"}
-            className="inline-flex items-center justify-center p-gutter-xs md:px-gutter-sm md:py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change"
           >
-            <span className="material-symbols-outlined text-primary">
+            <span className="material-symbols-outlined text-primary text-[20px]">
               {theme === "dark" ? "light_mode" : "dark_mode"}
             </span>
           </button>
@@ -112,29 +107,14 @@ function Header({
 
           <button
             type="button"
-            className="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change"
-          >
-            <span className="material-symbols-outlined text-primary">
-              shopping_bag
-            </span>
-            <span
-              className="font-mono text-label-sm tabular-nums"
-              data-design-text-token="label-sm"
-            >
-              {nav.cart} ({cartCount})
-            </span>
-          </button>
-
-          <button
-            type="button"
             id="mobile-menu-btn"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
             aria-label={isMobileMenuOpen ? nav.closeMenu : nav.openMenu}
             onClick={handleToggleMenu}
-            className="lg:hidden p-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low text-on-surface"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change"
           >
-            <span className="material-symbols-outlined">
+            <span className="material-symbols-outlined text-[20px]">
               {isMobileMenuOpen ? "close" : "menu"}
             </span>
           </button>
@@ -144,7 +124,7 @@ function Header({
       {isMobileMenuOpen && (
         <nav
           id="mobile-nav"
-          className="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-sm"
+          className="lg:hidden absolute inset-x-0 top-full border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm flex flex-col divide-y divide-outline-variant/60 z-40"
           aria-label="Navigation mobile"
         >
           {navLinks.map((link) => (
@@ -152,8 +132,10 @@ function Header({
               key={link.label}
               href={link.href}
               onClick={handleCloseMenu}
-              className={`py-gutter-xs font-label text-label-lg ${
-                link.isHighlight ? "text-secondary" : "text-on-surface"
+              className={`block w-full py-gutter-sm font-label text-label-lg transition-colors duration-state-change ${
+                link.isHighlight
+                  ? "text-secondary"
+                  : "text-on-surface hover:text-primary"
               }`}
               data-design-text-token="label-lg"
             >

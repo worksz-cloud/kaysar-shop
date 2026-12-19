@@ -71,3 +71,19 @@ test("toggles between dark mode and light mode", () => {
   fireEvent.click(screen.getByRole("button", { name: "Passer en mode clair" }));
   expect(document.documentElement.classList.contains("dark")).toBe(false);
 });
+
+test("does not render cart and toggles mobile menu", () => {
+  render(<App />);
+  expect(screen.queryByText(/PANIER/i)).not.toBeInTheDocument();
+
+  const menuBtn = screen.getByRole("button", { name: "Ouvrir le menu" });
+  fireEvent.click(menuBtn);
+  expect(
+    screen.getByRole("navigation", { name: "Navigation mobile" })
+  ).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Fermer le menu" }));
+  expect(
+    screen.queryByRole("navigation", { name: "Navigation mobile" })
+  ).not.toBeInTheDocument();
+});
