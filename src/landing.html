@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>STRIDE LAB — Cobalt Velocity (Responsive)</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#1D4ED8",
+                            "on-primary": "#FFFFFF",
+                            "primary-container": "#DCE1FF",
+                            "on-primary-container": "#0A1844",
+                            secondary: "#BC103B",
+                            "on-secondary": "#FFFFFF",
+                            "secondary-container": "#FFDADB",
+                            "on-secondary-container": "#67001B",
+                            tertiary: "#38485D",
+                            "on-tertiary": "#FFFFFF",
+                            error: "#A8364B",
+                            "on-error": "#FFFFFF",
+                            surface: "#F8F9FF",
+                            "surface-container-low": "#EFF4FF",
+                            "surface-container": "#E5EEFF",
+                            "surface-container-high": "#DCE9FF",
+                            "surface-container-highest": "#D2E4FF",
+                            "on-surface": "#05345C",
+                            "on-surface-variant": "#38485D",
+                            outline: "#505F76",
+                            "outline-variant": "#B7C8E1",
+                        },
+                        borderRadius: {
+                            sm: "2px",
+                            DEFAULT: "6px",
+                            md: "8px",
+                            lg: "12px",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "gutter-xs": "4px",
+                            "gutter-sm": "8px",
+                            "gutter-md": "16px",
+                            "gutter-lg": "24px",
+                            "gutter-xl": "32px",
+                            section: "56px",
+                            "page-margin": "24px",
+                        },
+                        fontFamily: {
+                            display: ['"Red Hat Text"', "sans-serif"],
+                            headline: ['"Red Hat Text"', "sans-serif"],
+                            title: ['"Radio Canada Big"', "sans-serif"],
+                            body: ['"Radio Canada Big"', "sans-serif"],
+                            label: ['"Radio Canada Big"', "sans-serif"],
+                            mono: ['"Source Code Pro"', "monospace"],
+                        },
+                        fontSize: {
+                            "display-lg": [
+                                "54px",
+                                {
+                                    lineHeight: "58px",
+                                    letterSpacing: "-1px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "display-lg-mobile": [
+                                "32px",
+                                {
+                                    lineHeight: "36px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg": [
+                                "34px",
+                                {
+                                    lineHeight: "40px",
+                                    letterSpacing: "-0.5px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg-mobile": [
+                                "26px",
+                                {
+                                    lineHeight: "32px",
+                                    letterSpacing: "-0.25px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "24px",
+                                {
+                                    lineHeight: "30px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "title-lg": [
+                                "20px",
+                                {
+                                    lineHeight: "28px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "title-md": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0.25px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-sm": [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.5px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "mono-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    letterSpacing: "0px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            "state-change": "100ms",
+                            "surface-enter": "200ms",
+                        },
+                        transitionDelay: {
+                            "state-change": "0ms",
+                            "surface-enter": "0ms",
+                        },
+                        transitionTimingFunction: {
+                            "state-change": "ease-out",
+                            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                        },
+                    },
+                },
+            };
+            if (typeof module !== "undefined")
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body class="bg-surface text-on-surface font-body antialiased">
+        <div
+            class="min-h-[1024px] flex flex-col bg-surface"
+            data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+            <!-- Swiss Top Bar -->
+            <div
+                class="bg-primary text-on-primary py-gutter-xs px-gutter-md md:px-page-margin"
+            >
+                <div
+                    class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-xs text-center sm:text-left"
+                >
+                    <span
+                        class="font-mono text-label-sm"
+                        data-design-text-token="label-sm"
+                        >NOUVEAU DROP · VELOCITY PRO CARBON EDITION</span
+                    >
+                    <span
+                        class="hidden sm:inline font-mono text-label-sm tabular-nums"
+                        data-design-text-token="label-sm"
+                        >EXPÉDITION 24H EN EUROPE</span
+                    >
+                </div>
+            </div>
+
+            <!-- Header -->
+            <header
+                class="border-b border-outline-variant bg-surface sticky top-0 z-30"
+            >
+                <div
+                    class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-md md:gap-gutter-lg"
+                >
+                    <a
+                        href="#"
+                        class="flex items-center gap-gutter-sm shrink-0"
+                    >
+                        <span
+                            class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-mono text-label-sm"
+                            data-design-text-token="label-sm"
+                            >SL</span
+                        >
+                        <span
+                            class="font-headline text-title-lg md:text-headline-md text-on-surface tracking-tight"
+                            data-design-text-token="headline-md"
+                            >STRIDE LAB</span
+                        >
+                    </a>
+                    <nav
+                        class="hidden md:flex items-center gap-gutter-xl"
+                        aria-label="Navigation principale"
+                    >
+                        <a
+                            href="#drop"
+                            class="font-label text-label-lg text-secondary"
+                            data-design-text-token="label-lg"
+                            >Sorties limitées</a
+                        >
+                        <a
+                            href="#grille"
+                            class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                            data-design-text-token="label-lg"
+                            >Running</a
+                        >
+                        <a
+                            href="#grille"
+                            class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                            data-design-text-token="label-lg"
+                            >Training</a
+                        >
+                        <a
+                            href="#grille"
+                            class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                            data-design-text-token="label-lg"
+                            >Athleisure</a
+                        >
+                    </nav>
+                    <div class="flex items-center gap-gutter-sm">
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change"
+                        >
+                            <span class="material-symbols-outlined text-primary"
+                                >shopping_bag</span
+                            >
+                            <span
+                                class="font-mono text-label-sm tabular-nums"
+                                data-design-text-token="label-sm"
+                                >PANIER (2)</span
+                            >
+                        </button>
+                        <button
+                            type="button"
+                            id="mobile-menu-btn"
+                            aria-expanded="false"
+                            aria-controls="mobile-nav"
+                            aria-label="Ouvrir le menu"
+                            class="md:hidden p-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low text-on-surface"
+                        >
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Drawer Nav -->
+                <nav
+                    id="mobile-nav"
+                    class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex-col gap-gutter-sm"
+                    aria-label="Navigation mobile"
+                >
+                    <a
+                        href="#drop"
+                        class="py-gutter-xs font-label text-label-lg text-secondary"
+                        data-design-text-token="label-lg"
+                        >Sorties limitées</a
+                    >
+                    <a
+                        href="#grille"
+                        class="py-gutter-xs font-label text-label-lg text-on-surface"
+                        data-design-text-token="label-lg"
+                        >Running</a
+                    >
+                    <a
+                        href="#grille"
+                        class="py-gutter-xs font-label text-label-lg text-on-surface"
+                        data-design-text-token="label-lg"
+                        >Training</a
+                    >
+                    <a
+                        href="#grille"
+                        class="py-gutter-xs font-label text-label-lg text-on-surface"
+                        data-design-text-token="label-lg"
+                        >Athleisure</a
+                    >
+                </nav>
+            </header>
+
+            <main class="flex-1">
+                <!-- Hero Swiss Grid -->
+                <section
+                    id="drop"
+                    class="border-b border-outline-variant bg-surface-container-low"
+                >
+                    <div
+                        class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center"
+                    >
+                        <div
+                            class="lg:col-span-5 flex flex-col gap-gutter-md md:gap-gutter-lg"
+                        >
+                            <div
+                                class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary"
+                            >
+                                <span
+                                    class="font-mono text-label-sm"
+                                    data-design-text-token="label-sm"
+                                    >DROP LIMITÉ · 150 PAIRES</span
+                                >
+                            </div>
+                            <h1
+                                class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+                                data-design-text-token="display-lg"
+                            >
+                                COBALT VELOCITY R1
+                            </h1>
+                            <p
+                                class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty"
+                                data-design-text-token="body-lg"
+                            >
+                                Géométrie suisse taillée pour la compétition.
+                                Retour d&#39;énergie à 87 %, empeigne aérée sans
+                                coutures et talon stabilisateur.
+                            </p>
+                            <div
+                                class="grid grid-cols-3 gap-gutter-sm bg-surface border border-outline-variant rounded-md p-gutter-md"
+                            >
+                                <div>
+                                    <div
+                                        class="font-mono text-label-sm text-on-surface-variant"
+                                        data-design-text-token="label-sm"
+                                    >
+                                        MASSE
+                                    </div>
+                                    <div
+                                        class="font-mono text-title-md text-on-surface tabular-nums"
+                                        data-design-text-token="title-md"
+                                    >
+                                        186 g
+                                    </div>
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono text-label-sm text-on-surface-variant"
+                                        data-design-text-token="label-sm"
+                                    >
+                                        AMORTI
+                                    </div>
+                                    <div
+                                        class="font-mono text-title-md text-primary tabular-nums"
+                                        data-design-text-token="title-md"
+                                    >
+                                        87 %
+                                    </div>
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono text-label-sm text-on-surface-variant"
+                                        data-design-text-token="label-sm"
+                                    >
+                                        TARIF
+                                    </div>
+                                    <div
+                                        class="font-mono text-title-md text-secondary tabular-nums"
+                                        data-design-text-token="title-md"
+                                    >
+                                        239 €
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm md:gap-gutter-md"
+                            >
+                                <button
+                                    type="button"
+                                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-tertiary transition-colors duration-state-change"
+                                >
+                                    <span data-design-text-token="label-lg"
+                                        >Accéder au drop</span
+                                    >
+                                    <span class="material-symbols-outlined"
+                                        >arrow_forward</span
+                                    >
+                                </button>
+                                <button
+                                    type="button"
+                                    class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:border-primary transition-colors duration-state-change"
+                                    data-design-text-token="label-lg"
+                                >
+                                    Comparer les specs
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 order-first lg:order-last">
+                            <div
+                                class="rounded-md overflow-hidden border border-outline-variant bg-surface"
+                            >
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida/ALJJyrAwd3I1jX4ADVb994Scj3CBbaE6p1eFlmZH4uwxT2eMh9xbfJeTb_ynTXwq8bFRJeqBUjnTEjbzqPhmvgo-G4g_rxhCejPdVK3Z0rHOBg9nKgBxYtTlduZIBdXtMnKBReGWRcHkda6xU1zYblbNSb-1VVCwjBnfMilX2Ui_ZOaogxbeotrwjoY_MVvcKbEYe9Hd2eC26kx8MOt7nlRtrNKQtyweFusjef-23JWE6pBUVOIPf3beKW6Syx2ovN4"
+                                    alt="Cobalt Velocity R1"
+                                    class="w-full h-56 sm:h-72 lg:h-96 object-cover"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Grille Produits -->
+                <section
+                    id="grille"
+                    class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl"
+                >
+                    <div
+                        class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md"
+                    >
+                        <div class="flex flex-col gap-gutter-xs">
+                            <span
+                                class="font-mono text-label-sm text-primary"
+                                data-design-text-token="label-sm"
+                                >CATALOGUE TECHNIQUE</span
+                            >
+                            <h2
+                                class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
+                                data-design-text-token="headline-lg"
+                            >
+                                Sorties par discipline
+                            </h2>
+                        </div>
+                        <div
+                            class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-sm border border-outline-variant w-full md:w-auto"
+                        >
+                            <button
+                                type="button"
+                                data-filter="all"
+                                class="c-filter shrink-0 px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change"
+                                data-design-text-token="label-lg"
+                            >
+                                Tout voir
+                            </button>
+                            <button
+                                type="button"
+                                data-filter="running"
+                                class="c-filter shrink-0 px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                                data-design-text-token="label-lg"
+                            >
+                                Running
+                            </button>
+                            <button
+                                type="button"
+                                data-filter="training"
+                                class="c-filter shrink-0 px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                                data-design-text-token="label-lg"
+                            >
+                                Training
+                            </button>
+                            <button
+                                type="button"
+                                data-filter="athleisure"
+                                class="c-filter shrink-0 px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                                data-design-text-token="label-lg"
+                            >
+                                Athleisure
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch"
+                    >
+                        <article
+                            data-category="running"
+                            class="c-card h-full flex flex-col rounded-md bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change"
+                        >
+                            <div class="relative bg-surface-container-low">
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida/ALJJyrCIMPl0to9QRvKvUXkRaZoYBzAimUWY2WlGYc-_2wnLSHOLP_1uUHwTi02I9bjPtDNPGVm-OmFIbbr2N_DfB0LxLqCTjuxzaZ7F89E-nIB5oIBXISRpyx39G3oroYeNQK0MdvkGFTaMuO4Ugd40grS19X3RoGbOkPljHCGNmbMuIKUrcPTZkM-18VV86Q9f2LGsRGWl2_HIccaqROzAz_WZPaj-g7Qd_kNxfnNVkM0wED9I7ORvbInCmctTQ5YXFA"
+                                    alt="Alpine Grip Pro"
+                                    class="w-full h-48 md:h-56 object-cover"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-mono text-label-sm"
+                                    data-design-text-token="label-sm"
+                                    >DROP 04 DÉC</span
+                                >
+                            </div>
+                            <div
+                                class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md"
+                            >
+                                <div class="flex flex-col gap-gutter-xs">
+                                    <span
+                                        class="font-mono text-label-sm text-primary"
+                                        data-design-text-token="label-sm"
+                                        >RUNNING · TRAIL</span
+                                    >
+                                    <h3
+                                        class="font-title text-title-lg text-on-surface"
+                                        data-design-text-token="title-lg"
+                                    >
+                                        Alpine Grip Pro
+                                    </h3>
+                                    <p
+                                        class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md"
+                                    >
+                                        Crampons multidirectionnels et plaque
+                                        anti-roches intégrée.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-gutter-md border-t border-outline-variant flex items-center justify-between"
+                                >
+                                    <span
+                                        class="font-mono text-title-md text-on-surface tabular-nums"
+                                        data-design-text-token="title-md"
+                                        >199 €</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg"
+                                        data-design-text-token="label-lg"
+                                    >
+                                        Réserver
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            data-category="training"
+                            class="c-card h-full flex flex-col rounded-md bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change"
+                        >
+                            <div class="relative bg-surface-container-low">
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida/ALJJyrCw6ql4XCsL93LpzWhpxlmK8mcpJEDJ6hJG5h7MzfPniky8CWuVnFBriReQz4lXCca7eiBXgv01xCGsFtK4utGDR_Inr0KoLEv432VjC8KJ6rvQ5_kkqcYFn60NPbPbbUfP5j_MFDixhkaSaANj5dBLyR3HeqlQyWefsVti3_S8ZT-01NNlgmHKyk8KdGYUNUTs44LGO0oezt_xhruCQmKG4ABxPjkTuu9cWzHEekGM1HaJsB1_zKcwYoiiKb6TwA"
+                                    alt="Apex Core Lift"
+                                    class="w-full h-48 md:h-56 object-cover"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-sm"
+                                    data-design-text-token="label-sm"
+                                    >EN STOCK</span
+                                >
+                            </div>
+                            <div
+                                class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md"
+                            >
+                                <div class="flex flex-col gap-gutter-xs">
+                                    <span
+                                        class="font-mono text-label-sm text-primary"
+                                        data-design-text-token="label-sm"
+                                        >TRAINING · GYM</span
+                                    >
+                                    <h3
+                                        class="font-title text-title-lg text-on-surface"
+                                        data-design-text-token="title-lg"
+                                    >
+                                        Apex Core Lift
+                                    </h3>
+                                    <p
+                                        class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md"
+                                    >
+                                        Base large et renfort TPU au talon pour
+                                        une stabilité maximale.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-gutter-md border-t border-outline-variant flex items-center justify-between"
+                                >
+                                    <span
+                                        class="font-mono text-title-md text-on-surface tabular-nums"
+                                        data-design-text-token="title-md"
+                                        >169 €</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg"
+                                        data-design-text-token="label-lg"
+                                    >
+                                        Commander
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            data-category="athleisure"
+                            class="c-card h-full flex flex-col rounded-md bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change"
+                        >
+                            <div class="relative bg-surface-container-low">
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida/ALJJyrBjlvjl7jMaH6g7-If4QYYE9h84hpBUdshYfeFjm6YI3TB6ir8zt5RtdGPrzO95VmcTiPl_6_QiTHMxmcBxRh2n8pulG3dVdRdbxbV2oaAP-z-QvG9XkV8A1n8nur0fQBEu7f2rHTOCV6kYdP9chc_6Samys4ELB2F5CdjX8bHcBKi8SSoXpMMNyUoLrY7C9vEbPyvCo7j9SP3aO-BTk4RH0XeMx-160dMC1zKuSGANRKfxqHnSJlXhYjnf1OuOfJpFshI"
+                                    alt="Zurich Court Low"
+                                    class="w-full h-48 md:h-56 object-cover"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-sm"
+                                    data-design-text-token="label-sm"
+                                    >CAPSULE</span
+                                >
+                            </div>
+                            <div
+                                class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md"
+                            >
+                                <div class="flex flex-col gap-gutter-xs">
+                                    <span
+                                        class="font-mono text-label-sm text-primary"
+                                        data-design-text-token="label-sm"
+                                        >ATHLEISURE</span
+                                    >
+                                    <h3
+                                        class="font-title text-title-lg text-on-surface"
+                                        data-design-text-token="title-lg"
+                                    >
+                                        Zurich Court Low
+                                    </h3>
+                                    <p
+                                        class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md"
+                                    >
+                                        Ligne épurée en cuir souple et semelle
+                                        ergonomique haute durabilité.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-gutter-md border-t border-outline-variant flex items-center justify-between"
+                                >
+                                    <span
+                                        class="font-mono text-title-md text-on-surface tabular-nums"
+                                        data-design-text-token="title-md"
+                                        >179 €</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg"
+                                        data-design-text-token="label-lg"
+                                    >
+                                        Commander
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+
+            <footer
+                class="border-t border-outline-variant bg-surface-container-low py-gutter-lg px-gutter-md md:px-page-margin"
+            >
+                <div
+                    class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm"
+                >
+                    <span
+                        class="font-mono text-label-sm text-on-surface-variant"
+                        data-design-text-token="label-sm"
+                        >STRIDE LAB · COBALT VELOCITY — RETOURS GRATUITS 30
+                        JOURS</span
+                    >
+                    <span
+                        class="font-body text-body-md text-on-surface-variant"
+                        data-design-text-token="body-md"
+                        >Service client athlètes 7j/7</span
+                    >
+                </div>
+            </footer>
+        </div>
+
+        <script>
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+            if (menuBtn && mobileNav) {
+                menuBtn.addEventListener("click", () => {
+                    const isOpen = !mobileNav.classList.contains("hidden");
+                    mobileNav.classList.toggle("hidden", isOpen);
+                    mobileNav.classList.toggle("flex", !isOpen);
+                    menuBtn.setAttribute("aria-expanded", String(!isOpen));
+                });
+            }
+
+            document.querySelectorAll(".c-filter").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const filter = btn.dataset.filter;
+                    document.querySelectorAll(".c-filter").forEach((b) => {
+                        b.className =
+                            "c-filter shrink-0 px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change";
+                    });
+                    btn.className =
+                        "c-filter shrink-0 px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change";
+                    document.querySelectorAll(".c-card").forEach((card) => {
+                        card.classList.toggle(
+                            "hidden",
+                            filter !== "all" &&
+                                card.dataset.category !== filter,
+                        );
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

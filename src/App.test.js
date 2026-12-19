@@ -1,8 +1,73 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { fireEvent, render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("renders Kaysar Shop landing page with MAD prices and order steps", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText("KAYSAR SHOP")).toBeInTheDocument();
+  expect(screen.getByText("COBALT VELOCITY R1")).toBeInTheDocument();
+  expect(screen.getByText("2 390 MAD")).toBeInTheDocument();
+  expect(screen.getByText("Choisir l'article")).toBeInTheDocument();
+  expect(screen.getByText("Contacter sur WhatsApp")).toBeInTheDocument();
+  expect(screen.getByText("Livraison max 48h")).toBeInTheDocument();
+  expect(
+    screen.getByRole("img", { name: "QR Code WhatsApp Kaysar Shop" })
+  ).toBeInTheDocument();
+  expect(screen.getByText("Velocity Marathon X")).toBeInTheDocument();
+  expect(screen.getByText("Kaysar Pulse HIIT")).toBeInTheDocument();
+  expect(screen.getByText("Geneva Knit Runner")).toBeInTheDocument();
+});
+
+test("filters products by discipline", () => {
+  render(<App />);
+
+  const filterGroup = screen.getByRole("group", { name: "Filtrer par sport" });
+  const runningButton = filterGroup.querySelector("button:nth-child(2)");
+  fireEvent.click(runningButton);
+
+  expect(screen.getByText("Alpine Grip Pro")).toBeInTheDocument();
+  expect(screen.getByText("Velocity Marathon X")).toBeInTheDocument();
+  expect(screen.queryByText("Apex Core Lift")).not.toBeInTheDocument();
+  expect(screen.queryByText("Zurich Court Low")).not.toBeInTheDocument();
+});
+
+test("opens WhatsApp unavailable popup when clicking Commander or QR button", () => {
+  render(<App />);
+
+  fireEvent.click(
+    screen.getAllByRole("button", { name: /Ouvrir WhatsApp/i })[0]
+  );
+  expect(
+    screen.getByText("Commande WhatsApp disponible ultérieurement")
+  ).toBeInTheDocument();
+
+  const closeButtons = screen.getAllByRole("button", { name: "Fermer" });
+  fireEvent.click(closeButtons[closeButtons.length - 1]);
+  expect(
+    screen.queryByText("Commande WhatsApp disponible ultérieurement")
+  ).not.toBeInTheDocument();
+});
+
+test("switches language between French and Arabic with RTL", () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: "AR" }));
+  expect(document.documentElement.dir).toBe("rtl");
+  expect(document.documentElement.lang).toBe("ar");
+  expect(screen.getByText("كيف تطلب في 3 خطوات")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "FR" }));
+  expect(document.documentElement.dir).toBe("ltr");
+  expect(document.documentElement.lang).toBe("fr");
+  expect(screen.getByText("Comment commander en 3 étapes")).toBeInTheDocument();
+});
+
+test("toggles between dark mode and light mode", () => {
+  render(<App />);
+  expect(document.documentElement.classList.contains("dark")).toBe(false);
+
+  fireEvent.click(screen.getByRole("button", { name: "Passer en mode sombre" }));
+  expect(document.documentElement.classList.contains("dark")).toBe(true);
+
+  fireEvent.click(screen.getByRole("button", { name: "Passer en mode clair" }));
+  expect(document.documentElement.classList.contains("dark")).toBe(false);
 });

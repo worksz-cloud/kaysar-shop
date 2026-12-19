@@ -1,13 +1,69 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 29 78 216;
+    --color-on-primary: 255 255 255;
+    --color-primary-container: 220 225 255;
+    --color-on-primary-container: 10 24 68;
+    --color-secondary: 188 16 59;
+    --color-on-secondary: 255 255 255;
+    --color-tertiary: 56 72 93;
+    --color-surface: 248 249 255;
+    --color-surface-container-low: 239 244 255;
+    --color-surface-container: 229 238 255;
+    --color-surface-container-high: 220 233 255;
+    --color-surface-container-highest: 210 228 255;
+    --color-on-surface: 5 52 92;
+    --color-on-surface-variant: 56 72 93;
+    --color-outline: 80 95 118;
+    --color-outline-variant: 183 200 225;
+  }
+
+  .dark {
+    --color-primary: 59 130 246;
+    --color-on-primary: 255 255 255;
+    --color-primary-container: 30 58 138;
+    --color-on-primary-container: 220 225 255;
+    --color-secondary: 225 29 72;
+    --color-on-secondary: 255 255 255;
+    --color-tertiary: 37 99 235;
+    --color-surface: 7 17 36;
+    --color-surface-container-low: 13 27 54;
+    --color-surface-container: 19 37 71;
+    --color-surface-container-high: 25 48 89;
+    --color-surface-container-highest: 32 59 107;
+    --color-on-surface: 241 245 255;
+    --color-on-surface-variant: 183 200 225;
+    --color-outline: 100 116 139;
+    --color-outline-variant: 37 59 99;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: rgb(var(--color-surface));
+    color: rgb(var(--color-on-surface));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1),
+      color 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }
