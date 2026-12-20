@@ -5,7 +5,7 @@ import ProductCard from "./ProductCard";
 /**
  * Catalogue technique filtrable par discipline (Running, Training, Athleisure).
  */
-function ProductCatalog({ copy, lang, onOrder }) {
+function ProductCatalog({ copy, lang, onSelectProduct, onOrder }) {
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredProducts =
@@ -68,6 +68,8 @@ function ProductCatalog({ copy, lang, onOrder }) {
             product={product}
             lang={lang}
             ctaLabel={copy.ctaLabel}
+            viewDetailsLabel={copy.viewDetails}
+            onSelectProduct={onSelectProduct}
             onOrder={onOrder}
           />
         ))}

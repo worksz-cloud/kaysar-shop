@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
 
+beforeEach(() => {
+  window.scrollTo = jest.fn();
+});
+
 test("renders Kaysar Shop landing page with MAD prices and order steps", () => {
   render(<App />);
   expect(screen.getByText("KAYSAR SHOP")).toBeInTheDocument();
@@ -86,4 +90,30 @@ test("does not render cart and toggles mobile menu", () => {
   expect(
     screen.queryByRole("navigation", { name: "Navigation mobile" })
   ).not.toBeInTheDocument();
+});
+
+test("opens product detail page, selects size, and triggers WhatsApp modal", () => {
+  render(<App />);
+
+  const detailButtons = screen.getAllByRole("button", { name: "Détails" });
+  fireEvent.click(detailButtons[0]);
+
+  expect(screen.getByText("Spécifications & Ingénierie")).toBeInTheDocument();
+  expect(screen.getByText("RÉF. KS-AGP-01")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "43" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: /Commander sur WhatsApp/i })
+  );
+
+  expect(
+    screen.getByText("Commande WhatsApp disponible ultérieurement")
+  ).toBeInTheDocument();
+  expect(screen.getByText(/Pointure: 43/i)).toBeInTheDocument();
+
+  fireEvent.click(screen.getAllByRole("button", { name: "Fermer" })[0]);
+  fireEvent.click(
+    screen.getByRole("button", { name: /Retour au catalogue/i })
+  );
+  expect(screen.getByText("Sorties par discipline")).toBeInTheDocument();
 });

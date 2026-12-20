@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ALL_PRODUCTS, HERO_PRODUCT } from "../data/landingData";
 import { TRANSLATIONS } from "../data/translations";
 import TopBar from "../components/TopBar";
 import Header from "../components/Header";
@@ -7,13 +8,15 @@ import OrderStepsSection from "../components/OrderStepsSection";
 import ProductCatalog from "../components/ProductCatalog";
 import Footer from "../components/Footer";
 import WhatsAppModal from "../components/WhatsAppModal";
+import ProductDetailPage from "./ProductDetailPage";
 
 /**
- * Page d'accueil principale KAYSAR SHOP — Cobalt Velocity (FR / AR).
+ * Page principale KAYSAR SHOP avec navigation vers la page détail produit (FR / AR, Dark / Light).
  */
 function LandingPage() {
   const [lang, setLang] = useState("fr");
   const [theme, setTheme] = useState("light");
+  const [selectedProductId, setSelectedProductId] = useState(null);
   const [modalState, setModalState] = useState({
     isOpen: false,
     product: null,
@@ -21,6 +24,9 @@ function LandingPage() {
 
   const copy = TRANSLATIONS[lang] || TRANSLATIONS.fr;
   const isRtl = lang === "ar";
+  const selectedProduct = selectedProductId
+    ? ALL_PRODUCTS.find((item) => item.id === selectedProductId) || null
+    : null;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -43,6 +49,14 @@ function LandingPage() {
     setModalState({ isOpen: false, product: null });
   };
 
+  const handleSelectProduct = (product) => {
+    setSelectedProductId(product.id);
+  };
+
+  const handleBackToHome = () => {
+    setSelectedProductId(null);
+  };
+
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
@@ -57,18 +71,38 @@ function LandingPage() {
         onChangeLang={setLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onNavigateHome={handleBackToHome}
       />
       <main className="flex-1">
-        <HeroSection copy={copy.hero} onOrderHero={handleOpenWhatsApp} />
-        <OrderStepsSection
-          copy={copy.orderSteps}
-          onOpenWhatsApp={handleOpenWhatsApp}
-        />
-        <ProductCatalog
-          copy={copy.catalog}
-          lang={lang}
-          onOrder={handleOpenWhatsApp}
-        />
+        {selectedProduct ? (
+          <ProductDetailPage
+            product={selectedProduct}
+            lang={lang}
+            copy={copy.productDetail}
+            catalogCopy={copy.catalog}
+            onBack={handleBackToHome}
+            onSelectProduct={handleSelectProduct}
+            onOrder={handleOpenWhatsApp}
+          />
+        ) : (
+          <>
+            <HeroSection
+              copy={copy.hero}
+              onOrderHero={handleOpenWhatsApp}
+              onInspectHero={() => handleSelectProduct(HERO_PRODUCT)}
+            />
+            <OrderStepsSection
+              copy={copy.orderSteps}
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+            <ProductCatalog
+              copy={copy.catalog}
+              lang={lang}
+              onSelectProduct={handleSelectProduct}
+              onOrder={handleOpenWhatsApp}
+            />
+          </>
+        )}
       </main>
       <Footer copy={copy.footer} />
       <WhatsAppModal

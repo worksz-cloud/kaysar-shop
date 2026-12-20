@@ -4,7 +4,15 @@ import Badge from "./ui/Badge";
 /**
  * En-tête sticky avec navigation, sélecteur Dark/Light, langue FR/AR et menu mobile.
  */
-function Header({ brand, nav, lang, onChangeLang, theme, onToggleTheme }) {
+function Header({
+  brand,
+  nav,
+  lang,
+  onChangeLang,
+  theme,
+  onToggleTheme,
+  onNavigateHome,
+}) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -21,6 +29,15 @@ function Header({ brand, nav, lang, onChangeLang, theme, onToggleTheme }) {
 
   const handleCloseMenu = () => {
     setIsMobileMenuOpen(false);
+    if (onNavigateHome) {
+      onNavigateHome();
+    }
+  };
+
+  const handleLinkClick = () => {
+    if (onNavigateHome) {
+      onNavigateHome();
+    }
   };
 
   return (
@@ -28,6 +45,7 @@ function Header({ brand, nav, lang, onChangeLang, theme, onToggleTheme }) {
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
         <a
           href="#drop"
+          onClick={handleLinkClick}
           className="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 shrink-0"
         >
           <Badge variant="primary">{brand.monogram}</Badge>
@@ -47,6 +65,7 @@ function Header({ brand, nav, lang, onChangeLang, theme, onToggleTheme }) {
             <a
               key={link.label}
               href={link.href}
+              onClick={handleLinkClick}
               className={
                 link.isHighlight
                   ? "font-label text-label-lg text-secondary whitespace-nowrap"

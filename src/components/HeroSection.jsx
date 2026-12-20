@@ -12,7 +12,7 @@ const SPEC_TONE_CLASSES = {
 /**
  * Section Hero en grille suisse 12 colonnes présentant le drop limité.
  */
-function HeroSection({ copy, onOrderHero }) {
+function HeroSection({ copy, onOrderHero, onInspectHero }) {
   const heroProduct = {
     title: copy.title,
     price: copy.specs[2]?.value || "2 390 MAD",
@@ -76,12 +76,7 @@ function HeroSection({ copy, onOrderHero }) {
             <Button
               variant="outline"
               size="lg"
-              onClick={() => {
-                const target = document.getElementById("grille");
-                if (target) {
-                  target.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
+              onClick={onInspectHero}
             >
               {copy.secondaryCta}
             </Button>
